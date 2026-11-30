@@ -19,6 +19,7 @@ const email = "mailto:oorestisime@gmail.com?subject=Intro%20call"
 const stats = [
   { value: "1.4x", label: "merged PRs at Bold.org", detail: "Same headcount, Q3 2026 vs Q3 2025" },
   { value: "5B+", label: "tokens a month on Sherlog", detail: "The internal agent every team at Bold.org works with" },
+  { value: "<1h", label: "support investigations", detail: "Used to take hours and three or four people" },
   { value: "9M+", label: "users at Bold.org", detail: "Scaled from the earliest days to VP of Tech" },
 ]
 
@@ -111,21 +112,21 @@ const steps = [
   },
   {
     step: "02",
-    title: "Plan and quote",
-    tag: "Within a week",
-    description: "A written plan: what to set up first, how long it takes and what it costs. You decide from there.",
+    title: "Discovery",
+    tag: "1 to 2 days, fixed price",
+    description: "I look at where work waits on your team. You get a short plan: two or three changes and what each should improve. Credited against the sprint if you continue.",
   },
   {
     step: "03",
-    title: "Build together",
-    tag: "A few weeks",
-    description: "I set up the foundations in your environment with your team, on real work, not a demo.",
+    title: "First sprint",
+    tag: "2 to 3 weeks",
+    description: "I set up the first change with your team, on real work, not a demo. Engineers usually feel it within days.",
   },
   {
     step: "04",
-    title: "Hand over",
-    tag: "Optional support after",
-    description: "Training, docs and a clear way to contribute. Your team owns it and keeps extending it without me.",
+    title: "Check-in",
+    tag: "About a month later",
+    description: "We compare the numbers. Then you decide: another sprint, an internal agent pilot, or your team takes it from there.",
   },
 ]
 
@@ -180,7 +181,7 @@ const posts = [
       </aside>
     </div>
 
-    <dl class="relative m-0 mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
+    <dl class="relative m-0 mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => (
         <div class="bg-background p-5 sm:p-6">
           <dt class="sr-only">{stat.label}</dt>
@@ -335,15 +336,22 @@ const posts = [
     <div class="mb-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-16">
       <div class="max-w-2xl">
         <p class="section-kicker">How we start</p>
-        <h2 class="section-title">A free call, then a plan with a price</h2>
+        <h2 class="section-title">Small steps, results you can measure</h2>
         <p class="section-intro">
-          A defined engagement, not a hire. The goal is that your team doesn't need me when it ends.
+          No long commitment. Each step stands on its own, and you decide after each one. The goal is that your team
+          doesn't need me when it ends.
         </p>
       </div>
-      <p class="m-0 rounded-xl border border-border bg-card p-5 text-sm leading-6 text-muted-foreground">
-        <span class="font-semibold text-foreground">Availability:</span> I take on two part-time engagements at a time,
-        alongside my role at Bold.org. In person in Cyprus, remote across Europe.
-      </p>
+      <div class="m-0 rounded-xl border border-border bg-card p-5 text-sm leading-6 text-muted-foreground">
+        <p class="m-0">
+          <span class="font-semibold text-foreground">Best fit:</span> 10 to 60 engineers, a CTO or VP who wants this,
+          and a team willing to measure before and after.
+        </p>
+        <p class="mb-0 mt-3">
+          <span class="font-semibold text-foreground">Availability:</span> two part-time engagements at a time,
+          alongside my role at Bold.org. In person in Cyprus, remote across Europe.
+        </p>
+      </div>
     </div>
 
     <ol class="m-0 grid list-none gap-4 p-0 space-y-0 md:grid-cols-2 lg:grid-cols-4">
@@ -367,8 +375,8 @@ const posts = [
       <div class="relative mx-auto max-w-2xl">
         <h2 class="m-0 text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-5xl">Where does work wait on your team?</h2>
         <p class="mb-0 mt-5 text-lg leading-8 text-muted-foreground">
-          Tell me what you want AI to do for your team. The first call is free, and you get a plan and a price before
-          committing to anything.
+          Tell me what you want AI to do for your team. The first call is free, discovery has a fixed price, and you
+          decide after every step.
         </p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
           <a href={booking} class="group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground">
@@ -387,9 +395,6 @@ const posts = [
               <a href={post.href} class="font-semibold text-foreground hover:text-primary">{post.title}</a>{index < posts.length - 1 ? " · " : ""}
             </>
           ))}
-        </p>
-        <p class="mb-0 mt-3 text-xs leading-5 text-muted-foreground">
-          Also: scaling engineering teams, architecture reviews and fractional technical leadership.
         </p>
       </div>
     </div>
