@@ -6,7 +6,7 @@ tags: ["AI", "Agents", "Engineering", "Code Review"]
 description: "Why small teams should write their own AI review rules, and how a data leak two AI reviewers missed became one of ours."
 ---
 
-In late November, a pull request at Bold.org almost exposed support staff's internal notes to students. OpenAI's Codex reviewer and our team's Sherlog review both passed it. Sherlog is the [in-house AI](/blog/internal-company-agent-lessons/) everyone at Bold.org works with, and it also reviews every pull request. A second Sherlog pass I run on the PRs I review flagged it, and I confirmed it by reading the code.
+In late November, a pull request at Bold.org almost exposed support staff's internal notes to students. OpenAI's Codex reviewer and our team's Sherlog review both passed it. Sherlog is the [in-house AI](/blog/internal-company-agent-lessons/) everyone at Bold.org works with, and it also reviews every pull request. A second Sherlog pass I run on [the PRs I review](/blog/ai-engineering-setup-15-months-later/) flagged it, and I confirmed it by reading the code.
 
 The next day it became a rule in the codex, the rulebook Sherlog reviews against: when a change writes sensitive data into existing storage, check every reader of it. Now every Sherlog review checks for it. That loop, catching what the reviewers miss and turning it into rules, is what this post is about.
 
@@ -66,7 +66,7 @@ A system that updated itself from its own reviews would have been happy to turn 
 
 1. I had an agent collect the pull requests merged in a recent window of days, along with the comments human reviewers left on them. It checked which comments were generic and suggested a first codex from the rest. I also gave it the recent production bugs and the fixes that came with them.
 2. I read every suggested rule and added the ones I already knew mattered in our codebase.
-3. I had an agent pull each PR as a full worktree, so it reviewed the whole codebase and not only the diff, and I told it to ignore the other reviewers so it would not take shortcuts. It posted its review as comments. It did not approve or request changes, and it still does not.
+3. I had an agent pull each PR as a full worktree, so it reviewed the whole codebase and not only the diff, and I told it to [ignore the other reviewers](/blog/orpc-contract-migration-factory/) so it would not take shortcuts. It posted its review as comments. It did not approve or request changes, and it still does not.
 4. I set up the weekly proposals and approvals described above in "Keeping the rules good".
 5. I iterated.
 
@@ -76,6 +76,6 @@ At the start it will probably be trigger-happy and annoy engineers. Keep iterati
 
 ## Where that leaves me
 
-I am happy we caught the leak. OpenAI's Codex reviewer never caught it. I am also aware that the same kind of reviewer, left to its own taste, will keep adding locks and retries we do not need. So I still approve the rules our reviewer is allowed to follow, and I still reject a lot of what it wants to add. I have not found a way to skip that, and I am not sure I want to.
+I am happy we caught the leak, and that the next one like it will be caught by the rule rather than by luck. I am also aware that the same kind of reviewer, left to its own taste, will keep adding locks and retries we do not need. So I still approve the rules our reviewer is allowed to follow, and I still reject a lot of what it wants to add. I have not found a way to skip that, and I am not sure I want to.
 
 > **A note on how this article was written:** AI helped me draft and revise this article, including a pass on structure and clarity. The experience, decisions and opinions are mine.

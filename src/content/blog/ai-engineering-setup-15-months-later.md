@@ -122,7 +122,7 @@ I spend much more time in diffs now, so I wanted a tool focused on reviewing the
 
 [Hunk](https://hunk.dev/) is a terminal diff viewer built for human- and agent-authored changes. I use it to read the whole changeset, move across files and hunks, and understand what changed without opening a full editor.
 
-Code review has become more important in my day, not less.
+Code review has become more important in my day, not less. We also [gave our AI reviewer a rulebook](/blog/automated-code-review/).
 
 ### Plannotator
 

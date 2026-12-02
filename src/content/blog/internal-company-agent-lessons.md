@@ -22,7 +22,7 @@ This is not a universal guide to building agents. It is a practical retrospectiv
 
 The first workflow was straightforward: I gave the agent **read-only access** to structured backend events in ClickHouse so it could investigate production questions. I then connected more of the systems where people already worked, including Slack, Linear, PostHog, and Grafana.
 
-The practical effect is bigger than a faster way to write SQL. Support can investigate many customer reports **autonomously**, without waiting for engineering or another team to provide context. For the workflows we target, investigations that previously took multiple hours and required finding the right access through three or four people can usually be completed in **zero to one hour**. The agent also automates parts of dashboard setup and analysis in PostHog and Grafana without requiring engineering to step in.
+The practical effect is bigger than a faster way to write SQL. Support can investigate many customer reports **autonomously**, without waiting for engineering or another team to provide context. For the workflows we target, investigations that previously took multiple hours and required finding the right access through three or four people can usually be completed in **zero to one hour**. The agent also automates parts of dashboard setup and analysis in PostHog and Grafana without requiring engineering to step in. It also [reviews every pull request](/blog/automated-code-review/) against rules we maintain.
 
 The system consumes **[billions of tokens per month](/blog/how-a-hi-can-be-expensive/)**. That makes usage analytics and cost awareness important, but it is also a useful signal that the tool is part of how people work rather than a demo that is occasionally opened.
 
