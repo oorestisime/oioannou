@@ -1,9 +1,9 @@
 ---
-title: "Automated Code Review, with Rules We Maintain"
+title: "Your AI Code Reviewer Doesn't Know Your Codebase. Give It a Rulebook."
 path: /automated-code-review/
 date: 2026-12-02
 tags: ["AI", "Agents", "Engineering", "Code Review"]
-description: "OpenAI's Codex reviewer passed a pull request that would have shown staff notes to students. Our own reviewer, following rules we write, caught it. Here's how that works."
+description: "Why small teams should write their own AI review rules, and how ours caught a data leak that OpenAI's Codex reviewer passed."
 ---
 
 In late November, a pull request at Bold.org almost exposed support staff's internal notes to students. OpenAI's Codex reviewer and our team's Sherlog review both passed it. Sherlog is the [in-house AI](/blog/internal-company-agent-lessons/) everyone at Bold.org works with, and it also reviews every pull request. A second Sherlog pass I run on the PRs I review flagged it, and I confirmed it by reading the code.
@@ -14,7 +14,9 @@ An off-the-shelf reviewer can tell whether a change looks correct. It doesn't kn
 
 ## Why an off-the-shelf reviewer is not enough
 
-It fails in two ways.
+We tried CodeRabbit and similar tools, and they did not give us enough certainty or catch problems like the ones below. The ones we tried all focus on the code being correct. OpenAI's Codex reviewer goes a bit further, tying changes together and checking the impact on existing code. Ours also takes the whole pull request, but it focuses on our rules and has access to our data, so it can make better informed decisions.
+
+An off-the-shelf reviewer fails in two ways.
 
 The first is bugs it misses. The leak above is one. Another was a production bug where a mutation invalidated a cache key that no live query uses, so stale recommendations stayed on screen. A generic "did you invalidate the cache?" check passes that. You only see both if you know how this codebase works.
 
@@ -33,6 +35,8 @@ Most of them are about how this codebase is built, down to details a reviewer wo
 - **Simplicity (SHOULD).** Use the simplest design that fits the requirements and the patterns already around it. No abstractions or defensive branches without a real need. Refactors that are only a preference are not findings.
 
 The sensitive-data rule from the opening is in there, and so is the cache rule, which now asks whether a live query actually uses the key. The review instructions around the codex also changed: a suggested fix must be the smallest change that solves the problem. The file is JSON with a schema, and every rule has an owner and a revision.
+
+Cloudflare describes the same idea at a much larger scale in [How Cloudflare enforces engineering standards using AI](https://blog.cloudflare.com/engineering-standards-enforcement/). Its standards are RFCs with MUST and SHOULD requirements and an owner for each domain, and its AI code reviewer checks merge requests against them. This is what that looks like for a small team.
 
 I wish more of these rules could be enforced in code through linting, but I have not found a way to do that. They need judgment, like whether a fix is the smallest one that works, which a lint rule cannot express, so for now the reviewer enforces them.
 
