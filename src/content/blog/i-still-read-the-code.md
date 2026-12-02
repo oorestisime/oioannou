@@ -82,7 +82,7 @@ That is why I struggle with “skill issue” or “fix your AGENTS.md” as a s
 
 There is a difference between making a principle available and applying it well. **An agent can correctly explain why unnecessary complexity is undesirable and still introduce it in the next change.** It can agree that a requirement is out of scope and later build something that depends on it.
 
-More precise instructions help when I already know the specific mistake to prevent. But I often discover that mistake by reading the code. At that point, identifying the problem and writing the corrective prompt is the engineering work. Calling the resulting improvement better prompting does not explain how I could have skipped that judgment.
+More precise instructions help when I already know the specific mistake to prevent. But I often discover that mistake by reading the code. At Bold.org those mistakes now become [review rules our AI reviewer follows](/blog/automated-code-review/). At that point, identifying the problem and writing the corrective prompt is the engineering work. Calling the resulting improvement better prompting does not explain how I could have skipped that judgment.
 
 I want the agent to make routine implementation decisions independently. Specifying every branch and every boundary in advance would mean doing much of the implementation design myself. The useful delegation is letting it do that work, then being able to challenge the decisions that do not fit.
 
