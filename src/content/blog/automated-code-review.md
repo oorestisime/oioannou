@@ -3,7 +3,7 @@ title: "Your AI Code Reviewer Doesn't Know Your Codebase. Give It a Rulebook."
 path: /automated-code-review/
 date: 2026-12-02
 tags: ["AI", "Agents", "Engineering", "Code Review"]
-description: "Why small teams should write their own AI review rules, and how ours caught a data leak that OpenAI's Codex reviewer passed."
+description: "Why small teams should write their own AI review rules, and how a data leak two AI reviewers missed became one of ours."
 ---
 
 In late November, a pull request at Bold.org almost exposed support staff's internal notes to students. OpenAI's Codex reviewer and our team's Sherlog review both passed it. Sherlog is the [in-house AI](/blog/internal-company-agent-lessons/) everyone at Bold.org works with, and it also reviews every pull request. A second Sherlog pass I run on the PRs I review flagged it, and I confirmed it by reading the code.
@@ -14,13 +14,13 @@ An off-the-shelf reviewer can tell whether a change looks correct. It doesn't kn
 
 ## Why an off-the-shelf reviewer is not enough
 
-We tried CodeRabbit and similar tools, and they did not give us enough certainty or catch problems like the ones below. The ones we tried all focus on the code being correct. OpenAI's Codex reviewer goes a bit further, tying changes together and checking the impact on existing code. Ours also takes the whole pull request, but it focuses on our rules and has access to our data, so it can make better informed decisions.
+We tried CodeRabbit and similar tools. They check whether code is correct in general. OpenAI's Codex reviewer goes further and checks the impact of a change on existing code. None of them know our rules, and that is where they fall short.
 
 An off-the-shelf reviewer fails in two ways.
 
 The first is bugs it misses. The leak above is one. Another was a production bug where a mutation invalidated a cache key that no live query uses, so stale recommendations stayed on screen. A generic "did you invalidate the cache?" check passes that. You only see both if you know how this codebase works.
 
-The second is code it makes worse. In late November, off-the-shelf reviewers suggested locks, retries, fallbacks and version pins, and I removed them. Each one made sense on its own. None of them were needed, and [the next agent would have read them as requirements](/blog/i-still-read-the-code/).
+The second is code it makes worse. In late November, off-the-shelf reviewers suggested locks, retries, fallbacks and version pins, and I removed them. Each one made sense on its own. None of them were needed, and the next agent would have read them as requirements.
 
 ## So we wrote the rules down
 
@@ -64,17 +64,15 @@ A system that updated itself from its own reviews would have been happy to turn 
 
 ## How we started
 
-This is how we started.
-
 1. I had an agent collect the pull requests merged in a recent window of days, along with the comments human reviewers left on them. It checked which comments were generic and suggested a first codex from the rest. I also gave it the recent production bugs and the fixes that came with them.
 2. I read every suggested rule and added the ones I already knew mattered in our codebase.
 3. I had an agent pull each PR as a full worktree, so it reviewed the whole codebase and not only the diff, and I told it to ignore the other reviewers so it would not take shortcuts. It posted its review as comments. It did not approve or request changes, and it still does not.
 4. I set up the weekly proposals and approvals described above in "Keeping the rules good".
 5. I iterated.
 
-OpenAI's Codex reviewer and other tools will often post the same thing as your own reviewer. That is normal, and I think it is better this way, because it tells you the review is comprehensive.
+OpenAI's Codex reviewer and other tools will often post the same finding as your own reviewer. That is fine: it is a cross-check, not wasted effort.
 
-At the start it will probably be trigger happy and annoy engineers. Keep iterating, and tell engineers to react to the comments. There is an adjustment period, but it is worth it.
+At the start it will probably be trigger-happy and annoy engineers. Keep iterating, and tell engineers to react to the comments. There is an adjustment period, but it is worth it.
 
 ## Where that leaves me
 
