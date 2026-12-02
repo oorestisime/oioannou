@@ -142,6 +142,75 @@ command = "bun run dev"
   to = "/blog/one-liner/"
   status = 301
 
+# Remaining year-prefixed URLs still served as 404s (Wayback / old site paths).
+# /2016/blog/one-liner already redirects and is linked from LWN; listed above.
+# Netlify matches a from-path with and without a trailing slash.
+[[redirects]]
+  from = "/2014/blog/codingame"
+  to = "/blog/coding-game/"
+  status = 301
+
+[[redirects]]
+  from = "/2014/blog/first-post"
+  to = "/blog/first-post/"
+  status = 301
+
+[[redirects]]
+  from = "/2014/blog/pyconf"
+  to = "/blog/pyconf/"
+  status = 301
+
+[[redirects]]
+  from = "/2014/blog/software/sublime-text"
+  to = "/blog/sublime-text/"
+  status = 301
+
+[[redirects]]
+  from = "/2014/blog/tutos/hidden-services"
+  to = "/blog/hidden-services/"
+  status = 301
+
+[[redirects]]
+  from = "/2014/blog/tutos/middle-relay"
+  to = "/blog/middle-relay/"
+  status = 301
+
+[[redirects]]
+  from = "/2015/blog/gsoc-midterm"
+  to = "/blog/gsoc-midterm/"
+  status = 301
+
+[[redirects]]
+  from = "/2015/blog/gsoc-week1"
+  to = "/blog/gsoc-week1/"
+  status = 301
+
+[[redirects]]
+  from = "/2015/blog/gsoc2015"
+  to = "/blog/gsoc2015/"
+  status = 301
+
+[[redirects]]
+  from = "/2015/blog/research"
+  to = "/blog/research/"
+  status = 301
+
+[[redirects]]
+  from = "/2015/blog/tornado"
+  to = "/blog/tornado/"
+  status = 301
+
+# Current-path typo / old slug (live post is /blog/coding-game/).
+[[redirects]]
+  from = "/blog/codingame"
+  to = "/blog/coding-game/"
+  status = 301
+
+[[redirects]]
+  from = "/codingame"
+  to = "/blog/coding-game/"
+  status = 301
+
 [[redirects]]
   from = "/blog/blog/ai-promised-less-work"
   to = "/blog/ai-promised-less-work/"
