@@ -62,6 +62,20 @@ I approve or reject each proposal. In the late November pass there were 7 propos
 
 A system that updated itself from its own reviews would have been happy to turn "add retries" into a rule. That is exactly the judgment I am trying to correct. So I keep the approval step.
 
+## How we started
+
+This is how we started.
+
+1. I had an agent collect the pull requests merged in a recent window of days, along with the comments human reviewers left on them. It checked which comments were generic and suggested a first codex from the rest. I also gave it the recent production bugs and the fixes that came with them.
+2. I read every suggested rule and added the ones I already knew mattered in our codebase.
+3. I had an agent pull each PR as a full worktree, so it reviewed the whole codebase and not only the diff, and I told it to ignore the other reviewers so it would not take shortcuts. It posted its review as comments. It did not approve or request changes, and it still does not.
+4. I set up the weekly proposals and approvals described above in "Keeping the rules good".
+5. I iterated.
+
+OpenAI's Codex reviewer and other tools will often post the same thing as your own reviewer. That is normal, and I think it is better this way, because it tells you the review is comprehensive.
+
+At the start it will probably be trigger happy and annoy engineers. Keep iterating, and tell engineers to react to the comments. There is an adjustment period, but it is worth it.
+
 ## Where that leaves me
 
 I am happy we caught the leak. OpenAI's Codex reviewer never caught it. I am also aware that the same kind of reviewer, left to its own taste, will keep adding locks and retries we do not need. So I still approve the rules our reviewer is allowed to follow, and I still reject a lot of what it wants to add. I have not found a way to skip that, and I am not sure I want to.
