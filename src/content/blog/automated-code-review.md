@@ -1,0 +1,65 @@
+---
+title: "Automated Code Review, with Rules We Maintain"
+path: /automated-code-review/
+date: 2026-12-02
+tags: ["AI", "Agents", "Engineering", "Code Review"]
+description: "OpenAI's Codex reviewer passed a pull request that would have shown staff notes to students. Our own reviewer, following rules we write, caught it. Here's how that works."
+---
+
+In late November, a pull request at Bold.org almost exposed support staff's internal notes to students. OpenAI's Codex reviewer and our team's Sherlog review both passed it. Sherlog is the [in-house AI](/blog/internal-company-agent-lessons/) everyone at Bold.org works with, and it also reviews every pull request. A second Sherlog pass I run on the PRs I review flagged it, and I confirmed it by reading the code.
+
+The next day it became a rule in the codex, the rulebook Sherlog reviews against: when a change writes sensitive data into existing storage, check every reader of it. Now every Sherlog review checks for it. That loop, catching what the reviewers miss and turning it into rules, is what this post is about.
+
+An off-the-shelf reviewer can tell whether a change looks correct. It doesn't know our quirks, and it doesn't notice when a "correct" suggestion is about to turn the codebase into [slop](/blog/i-still-read-the-code/). Below: what's in the rulebook, how a review runs, and why I still approve every change to it myself.
+
+## Why an off-the-shelf reviewer is not enough
+
+It fails in two ways.
+
+The first is bugs it misses. The leak above is one. Another was a production bug where a mutation invalidated a cache key that no live query uses, so stale recommendations stayed on screen. A generic "did you invalidate the cache?" check passes that. You only see both if you know how this codebase works.
+
+The second is code it makes worse. In late November, off-the-shelf reviewers suggested locks, retries, fallbacks and version pins, and I removed them. Each one made sense on its own. None of them were needed, and [the next agent would have read them as requirements](/blog/i-still-read-the-code/).
+
+## So we wrote the rules down
+
+The codex is the list of review rules for our codebase that Sherlog loads on every review. Each rule is either MUST or SHOULD. A MUST rule is one we would want fixed before merge. A SHOULD rule is a default we want followed. As of late November 2026 there are 35 rules, 25 MUST and 10 SHOULD.
+
+Most of them are about how this codebase is built, down to details a reviewer would have to be told. A few examples, some trimmed:
+
+- **Ledger writes (MUST).** Anything that credits or debits points, balances or payouts checks the balance, the cap and eligibility in the same transaction as the write, carries a durable idempotency key, and reverses the debit if the downstream transfer fails.
+- **Migrations and rollout (MUST).** Migrations run before the new backend rolls out. A schema change must not break the version still serving (e.g. new NOT NULL columns without a default, newly required columns old code doesn't write). Existing rows must read correctly under the new defaults.
+- **Installed mobile apps (MUST).** Backend contracts, enum changes, deep links, and payload changes consumed by mobile must remain compatible with installed supported app versions. Normalize legacy values at the boundary instead of immediately rejecting payloads that supported clients can still send.
+- **Feature gating (MUST).** Choose the feature-gating mechanism according to experimentation, access, and operational requirements. Experiments requiring cohort analysis or experiment attribution must use PostHog. Features restricted to specific users that also affect backend behavior must use `FeatureService`. When both are needed, keep their responsibilities explicit: experiment assignment does not replace backend feature access.
+- **Simplicity (SHOULD).** Use the simplest design that fits the requirements and the patterns already around it. No abstractions or defensive branches without a real need. Refactors that are only a preference are not findings.
+
+The sensitive-data rule from the opening is in there, and so is the cache rule, which now asks whether a live query actually uses the key. The review instructions around the codex also changed: a suggested fix must be the smallest change that solves the problem. The file is JSON with a schema, and every rule has an owner and a revision.
+
+I wish more of these rules could be enforced in code through linting, but I have not found a way to do that. They need judgment, like whether a fix is the smallest one that works, which a lint rule cannot express, so for now the reviewer enforces them.
+
+## How a review runs
+
+Every pull request that is ready for review goes through Sherlog. The worker checks out the pull request, loads the review skill and the whole codex, and reads the diff along with the code around it. It only reads. It cannot install anything, run tests or change files.
+
+The reviewer runs on Astra. I find it more thorough at review than Opus, and most of the team is using Opus daily, so we also get a different model's eyes on our PRs.
+
+The result comes back as a summary, inline comments, and the IDs of the rules each comment is based on. Those IDs let us see which rule fired, which one is noisy, and which one needs a revision. Sherlog posts it as a normal GitHub review, and it is always a comment. It never approves or requests changes, so it cannot block a merge. People decide, even when the finding is a MUST.
+
+Sherlog has reviewed 778 pull requests since June, nearly all of them since August, when the codex landed.
+
+## Keeping the rules good
+
+The codex does not rewrite itself, and that is on purpose.
+
+Until the rules are fine-tuned, there are a lot of false positives, and a lot of findings that are simply not relevant. So the rules need regular tuning.
+
+Every Thursday a research pass reads the week's Sherlog reviews, every other reviewer's comments on our PRs, recent bug tickets and their fix PRs, and how I reacted to the reviews. It proposes numbered changes, each with evidence and a confidence level, and it is told to avoid overengineering.
+
+I approve or reject each proposal. In the late November pass there were 7 proposals, and I approved 4. Only the approved ones become a codex PR, with revisions bumped, the schema validated and tests run. It merges like any other code, and the change gets announced to engineering. Of the 35 rules, 12 have already been revised at least once.
+
+A system that updated itself from its own reviews would have been happy to turn "add retries" into a rule. That is exactly the judgment I am trying to correct. So I keep the approval step.
+
+## Where that leaves me
+
+I am happy we caught the leak. OpenAI's Codex reviewer never caught it. I am also aware that the same kind of reviewer, left to its own taste, will keep adding locks and retries we do not need. So I still approve the rules our reviewer is allowed to follow, and I still reject a lot of what it wants to add. I have not found a way to skip that, and I am not sure I want to.
+
+> **A note on how this article was written:** AI helped me draft and revise this article, including a pass on structure and clarity. The experience, decisions and opinions are mine.
