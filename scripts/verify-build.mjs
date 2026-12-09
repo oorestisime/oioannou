@@ -131,7 +131,7 @@ for (const page of articlePaths) {
   if (!feedLinks.includes(new URL(page, "https://oioannou.com").href)) fail(`RSS feed missing ${page}`)
 }
 
-if (redirects.length !== 33) fail(`Expected 33 redirects, found ${redirects.length}`)
+if (redirects.length !== 46) fail(`Expected 46 redirects, found ${redirects.length}`)
 const redirectSources = new Set(redirects.map(({ from }) => from.replace(/\/$/, "")))
 if (redirectSources.size !== redirects.length) fail("Duplicate redirect source detected")
 
