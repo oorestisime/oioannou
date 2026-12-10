@@ -4,6 +4,9 @@ path: /automated-code-review/
 date: 2026-12-02
 tags: ["AI", "Agents", "Engineering", "Code Review"]
 description: "Why small teams should write their own AI review rules, and how a data leak two AI reviewers missed became one of ours."
+seoTitle: "AI Code Review Rules for Your Codebase: Give It a Rulebook"
+seoDescription: "Why small teams should write their own AI code review rules, and how a data leak that two AI reviewers missed at Bold.org became one of ours."
+readNext: ["/i-still-read-the-code/", "/grok-bot-drives-my-opencode/", "/internal-company-agent-lessons/"]
 ---
 
 In late November, a pull request at Bold.org almost exposed support staff's internal notes to students. OpenAI's Codex reviewer and our team's Sherlog review both passed it. Sherlog is the [in-house AI](/blog/internal-company-agent-lessons/) everyone at Bold.org works with, and it also reviews every pull request. A second Sherlog pass I run on [the PRs I review](/blog/ai-engineering-setup-15-months-later/) flagged it, and I confirmed it by reading the code.
@@ -44,7 +47,7 @@ I wish more of these rules could be enforced in code through linting, but I have
 
 Every pull request that is ready for review goes through Sherlog. The worker checks out the pull request, loads the review skill and the whole codex, and reads the diff along with the code around it. It only reads. It cannot install anything, run tests or change files.
 
-The reviewer runs on Astra. I find it more thorough at review than Opus, and most of the team is using Opus daily, so we also get a different model's eyes on our PRs.
+The reviewer runs on Astra. I find it more thorough at review than Opus, and most of the team is using Opus daily, so we also get a different model's eyes on our PRs. I use the same split for [the bots that drive my own OpenCode](/blog/grok-bot-drives-my-opencode/): a builder on Opus, a reviewer on Astra.
 
 The result comes back as a summary, inline comments, and the IDs of the rules each comment is based on. Those IDs let us see which rule fired, which one is noisy, and which one needs a revision. Sherlog posts it as a normal GitHub review, and it is always a comment. It never approves or requests changes, so it cannot block a merge. People decide, even when the finding is a MUST.
 

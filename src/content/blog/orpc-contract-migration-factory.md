@@ -4,6 +4,7 @@ path: /orpc-contract-migration-factory/
 date: 2026-09-08
 tags: ["Engineering", "AI", "Agents", "OpenCode", "oRPC"]
 description: "How I used coding agents, temporary compatibility layers and a lot of review to complete an oRPC contract migration I would never have attempted by hand."
+readNext: ["/i-still-read-the-code/", "/automated-code-review/", "/ai-engineering-setup-15-months-later/"]
 ---
 
 I recently reviewed a diff that removed more than 30,000 lines of code.
@@ -30,9 +31,9 @@ AI changed the original tradeoff. Writing, reviewing and maintaining explicit co
 
 The end state was much simpler. The contract package builds quickly, every application consumes it directly, and nothing needs a backend declaration build just to know the API shape. That shaved time from CI and Vercel deployments and made local development smoother as well.
 
-It also gives better editor autocomplete. Not that I spend time writing code by hand anymore.
+It also gives better editor autocomplete. Not that I [write code by hand anymore](/blog/i-still-read-the-code/).
 
-## The part that made this dangerous
+## What made the oRPC contract-first migration dangerous
 
 The most important conclusion from my first planning session was this:
 
@@ -136,7 +137,7 @@ research the existing router
 
 I chose the routers and decided how to group them. The controller session prepared prompts, tracked decisions, compared reviewer findings and helped manage the Git work. Workers did the focused research and implementation. Separate workers reviewed the result without inheriting the implementer's confidence that everything was already correct. Their prompts focused on comparing frozen routers with the new contracts, checking exact input and output behavior, and reporting only concrete regressions.
 
-This was not review theater. Reviewers found nullable database fields made required, arbitrary projected fields stripped by Zod objects, historical values excluded by new enums, output parsing inside `try/catch` changing errors, and middleware moved to the wrong side of validation.
+This was not review theater. Reviewers found nullable database fields made required, arbitrary projected fields stripped by Zod objects, historical values excluded by new enums, output parsing inside `try/catch` changing errors, and middleware moved to the wrong side of validation. Every PR at Bold.org also gets an AI review against [rules written for our codebase](/blog/automated-code-review/).
 
 For a slightly funny measure of scale, I asked Sol to inspect OpenCode's session database after the migration. The migration-related sessions recorded roughly **4.2 billion tokens** of model activity. Almost 4 billion were cached context reads, while input, output and reasoning accounted for around 163 million.
 

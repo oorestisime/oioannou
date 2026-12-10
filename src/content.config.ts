@@ -16,6 +16,8 @@ const blog = defineCollection({
     seoDescription: z.string().optional(),
     photo: z.string().optional(),
     ogImage: z.string().startsWith("/").optional(),
+    // Paths of related posts shown after the article, e.g. "/automated-code-review/".
+    readNext: z.array(z.string().startsWith("/")).max(3).optional(),
   }),
 })
 
