@@ -7,7 +7,7 @@ description: "How forgotten Git worktrees became Omaprune, why Omarchy made it e
 seoTitle: "Too Many Git Worktrees, So I Built Omaprune"
 ---
 
-Working on many things at once has changed how I use Git.
+[Working on many things at once](/blog/ai-promised-less-work/) has changed how I use Git.
 
 I often have [several agent sessions](/blog/ai-engineering-setup-15-months-later/) working on the same repository: one implementing a feature, another investigating a bug, and perhaps a third reviewing a pull request. Git worktrees are a useful primitive for this. Each session gets an isolated checkout and branch without cloning the entire repository again or interfering with another session.
 

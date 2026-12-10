@@ -18,6 +18,14 @@ const { post } = Astro.props
 const { Content } = await render(post)
 const description = getPostMetaDescription(post)
 const showWorkWithMe = post.data.tags.some((tag) => tag === "AI" || tag === "Agents")
+
+const allPosts = await getCollection("blog")
+const readNext = (post.data.readNext ?? []).map((path) => {
+  const slug = path.replace(/^\/+|\/+$/g, "")
+  const next = allPosts.find((candidate) => getPostSlug(candidate) === slug)
+  if (!next) throw new Error(`${post.id}: readNext path ${path} does not match any post`)
+  return next
+})
 ---
 
 <BaseLayout
@@ -40,6 +48,23 @@ const showWorkWithMe = post.data.tags.some((tag) => tag === "AI" || tag === "Age
       </div>
     </header>
     <div class="prose"><Content /></div>
+    {readNext.length > 0 && (
+      <section aria-labelledby="read-next-title" class="mt-16">
+        <h2 id="read-next-title" class="text-2xl font-semibold tracking-tight">Read next</h2>
+        <ul class="my-0 mt-6 list-none space-y-0 divide-y divide-border border-y border-border pl-0">
+          {readNext.map((next) => (
+            <li>
+              <a href={getPostUrl(next)} class="group flex flex-col gap-1 py-4 text-foreground hover:text-primary sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <span class="font-semibold">{next.data.title}</span>
+                <time datetime={next.data.date.toISOString()} class="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                  {formatPostDate(next.data.date)}
+                </time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     {showWorkWithMe && (
       <aside class="relative mt-16 overflow-hidden rounded-2xl border border-primary/30 bg-card p-6 sm:p-8">
         <div class="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-primary/15 blur-3xl"></div>

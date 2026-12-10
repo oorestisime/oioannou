@@ -5,6 +5,10 @@ publish = "dist"
 [dev]
 command = "bun run dev"
 
+# Ping IndexNow after successful production deploys only.
+[[plugins]]
+  package = "./netlify/plugins/indexnow"
+
 # Specific redirects for pre-2025 blog posts
 [[redirects]]
   from = "/first-post"

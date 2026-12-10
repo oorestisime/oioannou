@@ -4,6 +4,9 @@ path: /how-a-hi-can-be-expensive/
 date: 2026-09-18
 tags: ["AI", "Agents", "OpenCode", "MCP", "Engineering"]
 description: "How OpenCode's database, TokenScope, and a fresh greeting helped me trace our agent's token usage to MCP tool definitions—and what Code Mode changed."
+seoTitle: "Why OpenCode Used 177,000 Tokens for 'Hi': TokenScope and MCP"
+seoDescription: "A fresh OpenCode 'hi' used 177,444 tokens. OpenCode TokenScope and the session database traced it to MCP tool definitions; Code Mode cut it to 13,274."
+readNext: ["/internal-company-agent-lessons/", "/grok-bot-drives-my-opencode/", "/ai-engineering-setup-15-months-later/"]
 ---
 
 At Bold.org, people use our [internal company agent](/blog/internal-company-agent-lessons/) to investigate production issues, look up information, and put together reports. It runs on OpenCode, connected to the systems where that information lives. I have gradually added more integrations as people found useful things to do with them, and for the most part that has worked well.
@@ -24,7 +27,11 @@ I wanted to see how little I could ask and still get that overhead, so I opened 
 
 ## What was actually in the context?
 
-My next suspicion was our instructions and skills. I had added plenty of those too, and perhaps I had been less economical with context than I thought. I used [OpenCode TokenScope](https://github.com/ramtinj95/opencode-tokenscope) on the fresh session and shared its report with the agent to see what accounted for the input.
+My next suspicion was our instructions and skills. I had added plenty of those too, and perhaps I had been less economical with context than I thought.
+
+## Checking OpenCode token usage with TokenScope
+
+I used [OpenCode TokenScope](https://github.com/ramtinj95/opencode-tokenscope) on the fresh session and shared its report with the agent to see what accounted for the input.
 
 TokenScope separates recorded usage from estimates of the content behind it. The report confirmed **177,431 input tokens for a 13-token response**, but the visible conversation was tiny. The skill catalog was estimated at about 3,400 tokens, and the tool definitions it could inspect at about 5,800. Those numbers did not explain the request, and cutting a few paragraphs from my instructions was clearly not going to get us there.
 
@@ -48,7 +55,7 @@ The 92% is a reduction in the greeting's recorded usage, not a claim about our f
 
 ## A better default
 
-[OpenCode 2 makes Code Mode the default for MCP servers](https://opencode.ai/v2/docs/mcp-servers#permissions), which explains a slightly embarrassing part of this: I had been using its beta locally for at least a month. My own integrations were not accumulating the same upfront overhead, so my daily engineering setup had given me little reason to suspect it. The hosted agent is still on V1, where I needed to opt in.
+[OpenCode 2 makes Code Mode the default for MCP servers](https://opencode.ai/v2/docs/mcp-servers#permissions), which explains a slightly embarrassing part of this: I had been using its beta on [my own OpenCode setup](/blog/grok-bot-drives-my-opencode/) for at least a month. My own integrations were not accumulating the same upfront overhead, so my daily engineering setup had given me little reason to suspect it. The hosted agent is still on V1, where I needed to opt in.
 
 This is not unique to OpenCode either. [Claude Code has MCP Tool Search](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search), and [Codex defaults to deferred MCP discovery](https://github.com/openai/codex/pull/29486) on supported configurations. The mechanisms differ, but on-demand discovery is already a normal default across several harnesses. I was discovering why it mattered in a deployment that had not enabled it yet.
 

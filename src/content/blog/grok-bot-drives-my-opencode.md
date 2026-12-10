@@ -4,7 +4,9 @@ path: /grok-bot-drives-my-opencode/
 date: 2026-11-24
 tags: ["AI", "Agents", "OpenCode", "Grok Bot", "Engineering"]
 description: "I still open OpenCode all the time. I just pilot it differently now: Grok Bot runs the work that can go end to end without me, and I drive anything that needs real back-and-forth thinking, all on one OpenCode setup on my own machine."
+seoTitle: "Grok Bot Drives My OpenCode: One Server for Me and My Bots"
 seoDescription: "I still open OpenCode all the time. Grok Bot runs the work that can go end to end without me; I drive anything that needs real back-and-forth thinking."
+readNext: ["/automated-code-review/", "/ai-promised-less-work/", "/ai-engineering-setup-15-months-later/"]
 ---
 
 I still open [OpenCode](https://opencode.ai/) all the time. I just pilot it differently.
@@ -68,7 +70,7 @@ I think I am moving into a waterfall flow, and I am weirdly fine with that.
 
 Waterfall never made sense to me before. Long planning followed by long implementation meant the plan was out of date by the time anything was built. Now the planning is still long, and that is a good thing: it is what gets agents aligned with what I actually want. But the implementation is quick, so I find out fast whether the plan was right.
 
-I spend my mornings preparing everything: designs and plans for my tickets, considerations, edge cases. Still no plan mode: it is the same discuss-first approach from August, just batched. Once a ticket or idea is groomed, it no longer needs me until it is ready for review. Bots only open PRs, never push to main, and every PR goes through a reviewer bot before I look (that gets its own post soon). Then I read the code, how closely depending on what it is.
+I spend my mornings preparing everything: designs and plans for my tickets, considerations, edge cases. Still no plan mode: it is the same discuss-first approach from August, just batched. Once a ticket or idea is groomed, it no longer needs me until it is ready for review. Bots only open PRs, never push to main, and every PR goes through a reviewer bot before I look (I wrote about [how our AI code review works](/blog/automated-code-review/)). Then I read the code, how closely depending on what it is.
 
 PR reviews, draft reviews and decisions go into my Plannotator inbox, one thread per item. I can follow up at my own pace.
 
