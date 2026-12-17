@@ -175,7 +175,7 @@ The failures are less about syntax than they were fifteen months ago.
 
 Most failures still begin with a poorly framed task or weak tests. If I split the work badly, parallel agents duplicate effort or make incompatible assumptions. If the tests are weak, incorrect work can look complete. No surprises there.
 
-They are also extremely good at sounding finished. I never treat "done" in an agent response as proof that the task is actually done. A green result can also be faithful to the wrong thing: I wrote about [a software factory that shipped what I approved, not what we agreed](/blog/agent-missed-the-decision/). The checks need to pass, the diff needs to make sense, and somebody still has to own the result.
+They are also extremely good at sounding finished. I never treat "done" in an agent response as proof that the task is actually done. A green result can also be faithful to the wrong thing: I wrote about [a software factory that shipped what I approved, not what we agreed](/blog/software-factory-shipped-what-i-approved/). The checks need to pass, the diff needs to make sense, and somebody still has to own the result.
 
 Company-wide agents make permissions much more serious. Every connected tool makes the agent more useful, but also gives us another place where access, privacy, or a destructive action can go wrong. There is no shortcut around building those controls properly.
 

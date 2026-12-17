@@ -1,10 +1,10 @@
 ---
 title: "The Software Factory Shipped What I Approved. Not What We Agreed."
-path: /agent-missed-the-decision/
+path: /software-factory-shipped-what-i-approved/
 date: 2026-12-17
 tags: ["AI", "Agents", "OpenCode", "Engineering"]
 description: "In one long agent session, the code matched the tickets and the tickets matched the summary I approved. It still wasn't what we had agreed."
-ogImage: /img/agent-missed-the-decision/hero.jpg
+ogImage: /img/software-factory-shipped-what-i-approved/hero.jpg
 ---
 
 The code matched the tickets. The tickets matched the summary I approved. Two AI reviewers found real bugs, the tests passed, and we merged it. It still wasn't what we had agreed to build.
@@ -13,7 +13,7 @@ It happened in one long [OpenCode](https://opencode.ai/) session over a weekend 
 
 That seems like a real risk with this way of working. The longer the task, the more steps sit between a decision and the code that should follow it.
 
-![Five photocopies of the same note in a row, each more worn than the last and each stamped APPROVED in green. They read "replaceable persistent working memory per case", then "replaceable working memory per case", then "replaceable working memory", then "sessions are disposable". On the last copy the text has blurred into an unreadable ghost of the first note, still stamped.](/img/agent-missed-the-decision/hero.jpg)
+![Five photocopies of the same note in a row, each more worn than the last and each stamped APPROVED in green. They read "replaceable persistent working memory per case", then "replaceable working memory per case", then "replaceable working memory", then "sessions are disposable". On the last copy the text has blurred into an unreadable ghost of the first note, still stamped.](/img/software-factory-shipped-what-i-approved/hero.jpg)
 
 ## What happened
 
