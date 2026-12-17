@@ -112,4 +112,4 @@ It still feels like the beginning, and still a little ridiculous when I stop to 
 
 > **A note on how this article was written:** my Grok Bot pulled together my earlier posts, my notes and the conversations behind these changes, and helped draft this article. The setup, decisions and opinions are mine.
 
-**Follow-up:** Looking at the code less has a cost. I wrote about a design decision that got lost along the way in [The Software Factory Shipped What I Approved. Not What We Agreed.](/blog/agent-missed-the-decision/).
+**Follow-up:** Looking at the code less has a cost. I wrote about a design decision that got lost along the way in [The Software Factory Shipped What I Approved. Not What We Agreed.](/blog/software-factory-shipped-what-i-approved/).

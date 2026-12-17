@@ -215,6 +215,12 @@ command = "bun run dev"
   to = "/blog/coding-game/"
   status = 301
 
+# Renamed slug: this post shipped briefly at its draft path.
+[[redirects]]
+  from = "/blog/agent-missed-the-decision"
+  to = "/blog/software-factory-shipped-what-i-approved/"
+  status = 301
+
 [[redirects]]
   from = "/blog/blog/ai-promised-less-work"
   to = "/blog/ai-promised-less-work/"
