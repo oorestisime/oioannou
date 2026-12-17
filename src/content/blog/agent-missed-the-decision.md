@@ -13,7 +13,7 @@ It happened in one long [OpenCode](https://opencode.ai/) session over a weekend 
 
 That seems like a risk with long-running agent work, the software factory everyone is talking about. The longer the task, the more steps sit between a decision and the code that should follow it.
 
-![Five photocopies of the same note in a row, each stamped APPROVED in green. The first reads "replaceable persistent working memory per case". On the second, "persistent" is fading. The third and fourth read "replaceable working memory per case", each more worn. The last reads "sessions are disposable".](/img/agent-missed-the-decision/hero.jpg)
+![Five photocopies of the same note in a row, each more worn than the last and each stamped APPROVED in green. They read "replaceable persistent working memory per case", then "replaceable working memory per case", then "replaceable working memory", then "sessions are disposable". The last copy is blank except for the stamp.](/img/agent-missed-the-decision/hero.jpg)
 
 ## What happened
 
@@ -42,7 +42,9 @@ By then the decision had already faded. It had two parts: the session is persist
 
 - **Saturday morning:** "replaceable persistent working memory per case"
 - **Saturday afternoon:** "replaceable working memory per case"
-- **From Saturday evening:** sessions "are disposable"
+- **Saturday evening:** "replaceable working memory"
+- **From Saturday night:** sessions "are disposable"
+- **Sunday, before the tickets:** not mentioned at all
 
 We did want to be able to throw a session away and recover it, just not on every message. "Disposable" kept the first part and lost the second, and so did the tests: we had one for recovering a session and none for continuing one. I don't know whether the summaries caused the code to drift, but by Sunday evening nothing in the chain still held the half we lost.
 
