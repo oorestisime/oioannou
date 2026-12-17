@@ -13,7 +13,7 @@ It happened in one long [OpenCode](https://opencode.ai/) session over a weekend 
 
 That seems like a risk with long-running agent work, the software factory everyone is talking about. The longer the task, the more steps sit between a decision and the code that should follow it.
 
-![Five photocopies of the same note in a row, each stamped APPROVED in green. The first reads "persistent, replaceable session per case". On each later copy the word "persistent" is fainter, and on the last one it is gone, leaving "replaceable session per case".](/img/agent-missed-the-decision/hero.jpg)
+![Five photocopies of the same note in a row, each stamped APPROVED in green. The first reads "replaceable persistent working memory per case". On the second, "persistent" is fading. The third and fourth read "replaceable working memory per case", each more worn. The last reads "sessions are disposable".](/img/agent-missed-the-decision/hero.jpg)
 
 ## What happened
 
