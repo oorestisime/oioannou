@@ -1,24 +1,38 @@
-import type { CollectionEntry } from "astro:content"
+import { getCollection, type CollectionEntry } from "astro:content"
 
 export type BlogPost = CollectionEntry<"blog">
 
-export function sortPosts(posts: BlogPost[]) {
+export async function getGreekPosts() {
+  const originals = new Map((await getCollection("blog")).map((post) => [post.id, post]))
+  const translations = await getCollection("greek")
+  const posts = translations.map((translation) => {
+    const original = originals.get(translation.id)
+    if (!original) throw new Error(`Missing English original for ${translation.id}`)
+    const { path, date, tags, ogImage } = original.data
+    return { ...translation, data: { path, date, tags, ogImage, ...translation.data } }
+  })
+  return sortPosts(posts)
+}
+
+export type Article = BlogPost | Awaited<ReturnType<typeof getGreekPosts>>[number]
+
+export function sortPosts<T extends { data: { date: Date } }>(posts: T[]) {
   return [...posts].sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime()
   )
 }
 
-export function getPostSlug(post: BlogPost) {
+export function getPostSlug(post: Article) {
   return post.data.path.replace(/^\/+|\/+$/g, "")
 }
 
 // Netlify serves pages at their trailing-slash URL and 301s the slashless
 // form, so every internal URL uses the slash form directly.
-export function getPostUrl(post: BlogPost) {
-  return `/blog/${getPostSlug(post)}/`
+export function getPostUrl(post: Article, lang: "en" | "el" = post.collection === "greek" ? "el" : "en") {
+  return `/${lang === "el" ? "el" : "blog"}/${getPostSlug(post)}/`
 }
 
-export function getPostExcerpt(post: BlogPost) {
+export function getPostExcerpt(post: Article) {
   if (post.data.description) return post.data.description
 
   const excerpt = (post.body ?? "")
@@ -45,14 +59,15 @@ export function truncateText(text: string) {
   return `${cut}…`
 }
 
-export function getPostMetaDescription(post: BlogPost) {
+export function getPostMetaDescription(post: Article) {
+  if (post.collection === "greek") return post.data.description
   return post.data.seoDescription ?? truncateText(getPostExcerpt(post))
 }
 
 const TITLE_SUFFIX = " - Orestis Ioannou"
 
 // Keep <title> within ~60 characters: drop the site suffix when it does not fit.
-export function getPostMetaTitle(post: BlogPost) {
+export function getPostMetaTitle(post: Article) {
   const title = post.data.seoTitle ?? post.data.title
   return title.length + TITLE_SUFFIX.length <= 60
     ? `${title}${TITLE_SUFFIX}`
@@ -94,8 +109,8 @@ export function getTagGroups(posts: BlogPost[]): TagGroup[] {
   )
 }
 
-export function formatPostDate(date: Date) {
-  return new Intl.DateTimeFormat("en-US", {
+export function formatPostDate(date: Date, locale = "en-US") {
+  return new Intl.DateTimeFormat(locale, {
     month: "long",
     day: "numeric",
     year: "numeric",

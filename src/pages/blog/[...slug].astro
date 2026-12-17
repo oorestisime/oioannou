@@ -7,14 +7,20 @@ import { formatPostDate, getPostMetaDescription, getPostMetaTitle, getPostSlug, 
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog")
-  return posts.map((post) => ({ params: { slug: getPostSlug(post) }, props: { post } }))
+  const translated = new Set((await getCollection("greek")).map((post) => post.id))
+  return posts.map((post) => ({
+    params: { slug: getPostSlug(post) },
+    props: { post, hasGreek: translated.has(post.id) },
+  }))
 }
 
 interface Props {
   post: BlogPost
+  hasGreek: boolean
 }
 
-const { post } = Astro.props
+const { post, hasGreek } = Astro.props
+const greekUrl = hasGreek ? getPostUrl(post, "el") : undefined
 const { Content } = await render(post)
 const description = getPostMetaDescription(post)
 const showWorkWithMe = post.data.tags.some((tag) => tag === "AI" || tag === "Agents")
@@ -32,6 +38,7 @@ const readNext = (post.data.readNext ?? []).map((path) => {
   title={getPostMetaTitle(post)}
   description={description}
   canonicalPath={getPostUrl(post)}
+  alternates={greekUrl ? { en: getPostUrl(post), el: greekUrl } : undefined}
   image={post.data.ogImage ?? "/img/blog-by-orestis.jpg"}
   imageAlt={`Blog post: ${post.data.title}`}
   type="article"
@@ -42,6 +49,7 @@ const readNext = (post.data.readNext ?? []).map((path) => {
       <h1 class="mb-4 text-3xl font-bold tracking-tight sm:text-5xl">{post.data.title}</h1>
       <div class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
         <time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+        {greekUrl && <a href={greekUrl} lang="el" hreflang="el" class="font-medium text-primary hover:underline">Διαβάστε στα ελληνικά</a>}
         <div class="flex flex-wrap gap-2">
           {post.data.tags.map((tag) => <Tag name={tag} />)}
         </div>

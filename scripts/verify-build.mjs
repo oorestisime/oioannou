@@ -66,8 +66,32 @@ const tagPaths = new Set(
 )
 if (tagPaths.size < 50) fail(`Expected at least 50 effective tag paths, found ${tagPaths.size}`)
 
-const expectedPages = ["/", "/blog/", "/projects/", "/work-with-me/", ...articlePaths, ...tagPaths]
+const greekPaths = fs.readdirSync(path.join(root, "src/content/el"))
+  .filter((file) => file.endsWith(".md"))
+  .map((file) => {
+    const original = parseFrontmatter(path.join(contentDirectory, file))
+    return `/el/${original.path.replace(/^\/+|\/+$/g, "")}/`
+  })
+const expectedPages = ["/", "/blog/", "/el/", "/projects/", "/work-with-me/", ...articlePaths, ...greekPaths, ...tagPaths]
 for (const page of expectedPages) assertOutput(page)
+
+const greekIndex = fs.readFileSync(outputFile("/el/"), "utf8")
+if (!greekIndex.includes('<html lang="el"')) fail("Missing Greek language on /el/")
+for (const el of greekPaths) {
+  if (!greekIndex.includes(`href="${el}"`)) fail(`Greek index missing ${el}`)
+  const en = el.replace(/^\/el\//, "/blog/")
+  for (const [lang, page, other] of [["en", en, el], ["el", el, en]]) {
+    const html = fs.readFileSync(outputFile(page), "utf8")
+    if (!html.includes(`<html lang="${lang}"`)) fail(`Wrong language: ${page}`)
+    if (!html.includes(`<a href="${other}"`)) fail(`Missing language link: ${page} -> ${other}`)
+    if (!html.includes(`rel="canonical" href="https://oioannou.com${page}"`)) fail(`Wrong canonical: ${page}`)
+    for (const [language, target] of Object.entries({ en, el })) {
+      if (!html.includes(`rel="alternate" hreflang="${language}" href="https://oioannou.com${target}"`)) {
+        fail(`Missing ${language} alternate: ${page}`)
+      }
+    }
+  }
+}
 
 const netlify = fs.readFileSync(path.join(root, "netlify.toml"), "utf8")
 const redirects = [...netlify.matchAll(/\[\[redirects\]\]\s+from = "([^"]+)"\s+to = "([^"]+)"\s+status = (\d+)/g)].map(

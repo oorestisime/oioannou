@@ -1,4 +1,4 @@
-import type { BlogPost } from "./content"
+import type { Article } from "./content"
 import { getPostMetaDescription, getPostUrl } from "./content"
 
 export const SITE_URL = "https://oioannou.com"
@@ -40,13 +40,14 @@ export function personSchema() {
   }
 }
 
-export function blogPostSchema(post: BlogPost) {
+export function blogPostSchema(post: Article) {
   const url = canonicalUrl(getPostUrl(post))
   const published = post.data.date.toISOString()
 
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    inLanguage: post.collection === "greek" ? "el" : "en",
     headline: post.data.title,
     datePublished: published,
     dateModified: published,
