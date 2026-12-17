@@ -1,5 +1,5 @@
 ---
-title: "The Agent Followed the Tickets and Missed the Decision"
+title: "The Software Factory Shipped What I Approved. Not What We Agreed."
 path: /agent-missed-the-decision/
 date: 2026-12-17
 tags: ["AI", "Agents", "OpenCode", "Engineering"]
@@ -9,9 +9,9 @@ ogImage: /img/agent-missed-the-decision/hero.jpg
 
 The code matched the tickets. The tickets matched the summary I approved. Two AI reviewers found real bugs, the tests passed, and we merged it. It still wasn't what we had agreed to build.
 
-It happened in one long [OpenCode](https://opencode.ai/) session over a weekend in December. [Astra 6.3](https://developers.openai.com/api/docs/models/gpt-6.3-astra) had come out that Friday, and I was trying it out. Afterwards I went back through the session to understand how we got there. An agent losing a detail in a long session is not new, and I have [written about it before](/blog/i-still-read-the-code/). What caught my attention this time is that every check we had was faithful to the step right before it, and none of them looked any further back.
+It happened in one long [OpenCode](https://opencode.ai/) session over a weekend in December, the kind of long-running agent work people now call a software factory. [Astra 6.3](https://developers.openai.com/api/docs/models/gpt-6.3-astra) had come out that Friday, and I was trying it out. Afterwards I went back through the session to understand how we got there. An agent losing a detail in a long session is not new, and I have [written about it before](/blog/i-still-read-the-code/). What caught my attention this time is that every check we had was faithful to the step right before it, and none of them looked any further back.
 
-That seems like a risk with long-running agent work, the software factory everyone is talking about. The longer the task, the more steps sit between a decision and the code that should follow it.
+That seems like a real risk with this way of working. The longer the task, the more steps sit between a decision and the code that should follow it.
 
 ![Five photocopies of the same note in a row, each more worn than the last and each stamped APPROVED in green. They read "replaceable persistent working memory per case", then "replaceable working memory per case", then "replaceable working memory", then "sessions are disposable". On the last copy the text has blurred into an unreadable ghost of the first note, still stamped.](/img/agent-missed-the-decision/hero.jpg)
 
