@@ -109,3 +109,5 @@ The parts I still own are the parts I want to own: the thinking, the decisions a
 It still feels like the beginning, and still a little ridiculous when I stop to think about it.
 
 > **A note on how this article was written:** my Grok Bot pulled together my earlier posts, my notes and the conversations behind these changes, and helped draft this article. The setup, decisions and opinions are mine.
+
+**Follow-up:** Looking at the code less has a cost. I wrote about a design decision that got lost along the way in [The Agent Followed the Tickets and Missed the Decision](/blog/agent-missed-the-decision/).
