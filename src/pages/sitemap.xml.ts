@@ -22,7 +22,6 @@ export const GET: APIRoute = async () => {
   }> = [
     { path: "/", priority: "1.0" },
     { path: "/blog/", priority: "0.9" },
-    { path: "/el/", priority: "0.9" },
     ...greek.map((post) => ({ path: getPostUrl(post), priority: "0.7" })),
     { path: "/projects/", priority: "0.6" },
     { path: "/work-with-me/", priority: "0.5" },

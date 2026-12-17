@@ -1,13 +1,12 @@
 ---
 const pathname = Astro.url.pathname
-const writingActive = pathname === "/blog" || pathname.startsWith("/blog/") || pathname.startsWith("/tags/")
+const writingActive = pathname === "/blog" || pathname.startsWith("/blog/") || pathname.startsWith("/tags/") || pathname.startsWith("/el/")
 const workWithMeActive = pathname === "/work-with-me" || pathname.startsWith("/work-with-me/")
 
 const navItems = [
   { name: "Selected work", href: "/#selected-work", active: false },
   { name: "Writing", href: "/blog/", active: writingActive },
   { name: "Work with me", href: "/work-with-me/", active: workWithMeActive },
-  { name: "Ελληνικά", href: "/el/", active: pathname.startsWith("/el/"), lang: "el" },
 ]
 ---
 
@@ -23,7 +22,7 @@ const navItems = [
 
     <nav class="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
       {navItems.map((item) => (
-        <a href={item.href} lang={item.lang} class:list={["nav-link text-sm font-medium", { active: item.active }]}>
+        <a href={item.href} class:list={["nav-link text-sm font-medium", { active: item.active }]}>
           {item.name}
         </a>
       ))}
@@ -44,7 +43,7 @@ const navItems = [
       </summary>
       <nav class="absolute right-0 top-12 flex w-52 flex-col gap-1 rounded-lg border border-border bg-background p-3 shadow-xl" aria-label="Mobile navigation">
         {navItems.map((item) => (
-          <a href={item.href} lang={item.lang} class:list={["nav-link rounded-md px-3 py-2 text-sm font-medium hover:bg-secondary", { active: item.active }]}>
+          <a href={item.href} class:list={["nav-link rounded-md px-3 py-2 text-sm font-medium hover:bg-secondary", { active: item.active }]}>
             {item.name}
           </a>
         ))}

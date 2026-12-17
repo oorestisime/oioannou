@@ -3,24 +3,19 @@ import { getCollection, render } from "astro:content"
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import Tag from "../../components/Tag.astro"
 import { blogPostSchema } from "../../lib/seo"
-import { formatPostDate, getPostMetaDescription, getPostMetaTitle, getPostSlug, getPostUrl, type BlogPost } from "../../lib/content"
+import { formatPostDate, getGreekUrl, getPostMetaDescription, getPostMetaTitle, getPostSlug, getPostUrl, type BlogPost } from "../../lib/content"
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog")
-  const translated = new Set((await getCollection("greek")).map((post) => post.id))
-  return posts.map((post) => ({
-    params: { slug: getPostSlug(post) },
-    props: { post, hasGreek: translated.has(post.id) },
-  }))
+  return posts.map((post) => ({ params: { slug: getPostSlug(post) }, props: { post } }))
 }
 
 interface Props {
   post: BlogPost
-  hasGreek: boolean
 }
 
-const { post, hasGreek } = Astro.props
-const greekUrl = hasGreek ? getPostUrl(post, "el") : undefined
+const { post } = Astro.props
+const greekUrl = await getGreekUrl(post)
 const { Content } = await render(post)
 const description = getPostMetaDescription(post)
 const showWorkWithMe = post.data.tags.some((tag) => tag === "AI" || tag === "Agents")

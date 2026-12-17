@@ -5,18 +5,17 @@ export type BlogPost = CollectionEntry<"blog">
 export async function getGreekPosts() {
   const originals = new Map((await getCollection("blog")).map((post) => [post.id, post]))
   const translations = await getCollection("greek")
-  const posts = translations.map((translation) => {
+  return translations.map((translation) => {
     const original = originals.get(translation.id)
     if (!original) throw new Error(`Missing English original for ${translation.id}`)
     const { path, date, tags, ogImage } = original.data
     return { ...translation, data: { path, date, tags, ogImage, ...translation.data } }
   })
-  return sortPosts(posts)
 }
 
 export type Article = BlogPost | Awaited<ReturnType<typeof getGreekPosts>>[number]
 
-export function sortPosts<T extends { data: { date: Date } }>(posts: T[]) {
+export function sortPosts(posts: BlogPost[]) {
   return [...posts].sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime()
   )
@@ -32,7 +31,12 @@ export function getPostUrl(post: Article, lang: "en" | "el" = post.collection ==
   return `/${lang === "el" ? "el" : "blog"}/${getPostSlug(post)}/`
 }
 
-export function getPostExcerpt(post: Article) {
+export async function getGreekUrl(post: BlogPost) {
+  const translations = await getCollection("greek")
+  return translations.some((translation) => translation.id === post.id) ? getPostUrl(post, "el") : undefined
+}
+
+export function getPostExcerpt(post: BlogPost) {
   if (post.data.description) return post.data.description
 
   const excerpt = (post.body ?? "")

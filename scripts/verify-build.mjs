@@ -72,14 +72,16 @@ const greekPaths = fs.readdirSync(path.join(root, "src/content/el"))
     const original = parseFrontmatter(path.join(contentDirectory, file))
     return `/el/${original.path.replace(/^\/+|\/+$/g, "")}/`
   })
-const expectedPages = ["/", "/blog/", "/el/", "/projects/", "/work-with-me/", ...articlePaths, ...greekPaths, ...tagPaths]
+const expectedPages = ["/", "/blog/", "/projects/", "/work-with-me/", ...articlePaths, ...greekPaths, ...tagPaths]
 for (const page of expectedPages) assertOutput(page)
 
-const greekIndex = fs.readFileSync(outputFile("/el/"), "utf8")
-if (!greekIndex.includes('<html lang="el"')) fail("Missing Greek language on /el/")
+const blogIndex = fs.readFileSync(outputFile("/blog/"), "utf8")
+const cards = blogIndex.match(/<article\b[\s\S]*?<\/article>/g) ?? []
+if (cards.length !== posts.length) fail("Expected one card per English article")
 for (const el of greekPaths) {
-  if (!greekIndex.includes(`href="${el}"`)) fail(`Greek index missing ${el}`)
   const en = el.replace(/^\/el\//, "/blog/")
+  const card = cards.find((html) => html.includes(`href="${en}"`))
+  if (!card?.includes(`href="${el}"`)) fail(`Missing translation on ${en} card`)
   for (const [lang, page, other] of [["en", en, el], ["el", el, en]]) {
     const html = fs.readFileSync(outputFile(page), "utf8")
     if (!html.includes(`<html lang="${lang}"`)) fail(`Wrong language: ${page}`)
