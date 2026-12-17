@@ -57,6 +57,14 @@ const currentProjects = [
       "An independent publication about anime, manga, collecting and fan-made culture, from Cyprus.",
     href: "https://offmodel.media/",
   },
+  {
+    name: "Deal Me Fit",
+    logo: "/img/projects/deal-me-fit.svg",
+    logoAlt: "Deal Me Fit logo",
+    description:
+      "A workout planner and logbook. Ask your AI assistant to log yesterday’s boxing class and plan today’s workout.",
+    href: "https://dealmefit.com/",
+  },
 ]
 
 const selectedPostIds = [
@@ -212,7 +220,7 @@ const selectedPosts = selectedPostIds.flatMap((id) => {
     <h2 id="current-projects-title" class="text-2xl font-semibold tracking-tight sm:text-3xl">
       Things I&apos;m working on
     </h2>
-    <div class="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
       {currentProjects.map((project) => (
         <article>
           <h3 class="text-lg font-semibold">
