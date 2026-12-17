@@ -1,0 +1,39 @@
+---
+import { render } from "astro:content"
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import { formatPostDate, getGreekPosts, getPostMetaTitle, getPostSlug, getPostUrl } from "../../lib/content"
+import { blogPostSchema } from "../../lib/seo"
+
+export async function getStaticPaths() {
+  const posts = await getGreekPosts()
+  return posts.map((post) => ({ params: { slug: getPostSlug(post) }, props: { post } }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+const englishUrl = getPostUrl(post, "en")
+---
+
+<BaseLayout
+  lang="el"
+  title={getPostMetaTitle(post)}
+  description={post.data.description}
+  canonicalPath={getPostUrl(post)}
+  alternates={{ en: englishUrl, el: getPostUrl(post) }}
+  image={post.data.ogImage ?? "/img/blog-by-orestis.jpg"}
+  imageAlt={post.data.title}
+  type="article"
+  schema={blogPostSchema(post)}
+>
+  <article class="mx-auto max-w-3xl py-12 sm:py-16">
+    <header class="mb-12">
+      <h1 class="mb-4 text-3xl font-bold tracking-tight sm:text-5xl">{post.data.title}</h1>
+      <div class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+        <time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date, "el-GR")}</time>
+        <a href={englishUrl} lang="en" hreflang="en" class="font-medium text-primary hover:underline">Read in English</a>
+      </div>
+    </header>
+    <div class="prose"><Content /></div>
+    <a href="/blog/" lang="en" class="mt-12 inline-block font-medium text-primary hover:underline">← All articles</a>
+  </article>
+</BaseLayout>

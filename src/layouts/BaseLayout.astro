@@ -12,6 +12,8 @@ interface Props {
   imageAlt?: string
   type?: "website" | "article"
   schema?: Record<string, unknown>
+  lang?: "en" | "el"
+  alternates?: { en: string; el: string }
 }
 
 const {
@@ -22,6 +24,8 @@ const {
   imageAlt = "Orestis Ioannou - Product, engineering and AI",
   type = "website",
   schema,
+  lang = "en",
+  alternates,
 } = Astro.props
 
 const canonical = canonicalUrl(canonicalPath)
@@ -29,13 +33,16 @@ const socialImage = canonicalUrl(image)
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates && Object.entries(alternates).map(([language, path]) => (
+      <link rel="alternate" hreflang={language} href={canonicalUrl(path)} />
+    ))}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="alternate" type="application/rss+xml" title="Orestis Ioannou" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

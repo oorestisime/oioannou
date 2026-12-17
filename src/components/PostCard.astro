@@ -1,6 +1,6 @@
 ---
 import type { BlogPost } from "../lib/content"
-import { formatPostDate, getPostExcerpt, getPostUrl } from "../lib/content"
+import { formatPostDate, getGreekUrl, getPostExcerpt, getPostUrl } from "../lib/content"
 import Tag from "./Tag.astro"
 
 interface Props {
@@ -8,13 +8,21 @@ interface Props {
 }
 
 const { post } = Astro.props
+const greekUrl = await getGreekUrl(post)
 ---
 
 <article class="group flex h-full flex-col rounded-lg border border-border bg-card text-card-foreground shadow-sm transition-colors hover:border-primary/50">
   <header class="flex flex-col space-y-1.5 p-6 pb-4">
-    <time datetime={post.data.date.toISOString()} class="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
-      {formatPostDate(post.data.date)}
-    </time>
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <time datetime={post.data.date.toISOString()} class="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+        {formatPostDate(post.data.date)}
+      </time>
+      {greekUrl && (
+        <a href={greekUrl} lang="el" hreflang="el" class="text-sm font-medium text-primary hover:underline">
+          Ελληνικά<span class="sr-only" lang="en">: {post.data.title}</span>
+        </a>
+      )}
+    </div>
     <h3 class="pt-2 text-xl font-semibold leading-snug tracking-tight">
       <a href={getPostUrl(post)} class="inline-flex items-start gap-2 text-foreground hover:text-primary">
         <span>{post.data.title}</span>

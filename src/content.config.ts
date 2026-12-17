@@ -21,4 +21,14 @@ const blog = defineCollection({
   }),
 })
 
-export const collections = { blog }
+// Match translations to English posts by filename, sharing the slug and publication date.
+const greek = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/el" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    seoTitle: z.string().optional(),
+  }),
+})
+
+export const collections = { blog, greek }

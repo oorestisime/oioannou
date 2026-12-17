@@ -1,6 +1,6 @@
 import { getCollection } from "astro:content"
 import type { APIRoute } from "astro"
-import { getPostUrl, getTagGroups, getTagUrl, sortPosts } from "../lib/content"
+import { getGreekPosts, getPostUrl, getTagGroups, getTagUrl, sortPosts } from "../lib/content"
 import { canonicalUrl } from "../lib/seo"
 
 function escapeXml(value: string) {
@@ -14,6 +14,7 @@ function escapeXml(value: string) {
 
 export const GET: APIRoute = async () => {
   const posts = sortPosts(await getCollection("blog"))
+  const greek = await getGreekPosts()
   const urls: Array<{
     path: string
     priority: string
@@ -21,6 +22,7 @@ export const GET: APIRoute = async () => {
   }> = [
     { path: "/", priority: "1.0" },
     { path: "/blog/", priority: "0.9" },
+    ...greek.map((post) => ({ path: getPostUrl(post), priority: "0.7" })),
     { path: "/projects/", priority: "0.6" },
     { path: "/work-with-me/", priority: "0.5" },
     ...posts.map((post) => ({
