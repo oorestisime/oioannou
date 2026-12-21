@@ -57,7 +57,7 @@ As a team leader and engineer, I now had the tools to think up and push forward 
 
 Another was Morse, which I built to explore how our emails could serve our students better. It started as an experiment, led to a lot of engineering work, and we now see wins across all our communications.
 
-August was the biggest burst of the year, and my busiest month on GitHub ever. It's also when I restarted this blog with [my AI engineering setup, 15 months later](/blog/ai-engineering-setup-15-months-later/), followed by posts on the [oRPC contracts migration](/blog/orpc-contract-migration-factory/), which was a fun one, and [Quarry](/blog/introducing-quarry/).
+August was the busiest I had ever been (until November :D). It was also when I restarted this blog with [my AI engineering setup, 15 months later](/blog/ai-engineering-setup-15-months-later/), followed by posts on the [oRPC contracts migration](/blog/orpc-contract-migration-factory/), which was a fun one, and [Quarry](/blog/introducing-quarry/).
 
 The part I'm proudest of came later, and it wasn't mine: people on the team started owning projects like this themselves. One teammate started a project where scholarship drafts build themselves. When a donor deal reaches the right stage, Sherlog drafts the whole scholarship. A draft used to take about three days. Now it takes about three minutes. I didn't write any code for it. I just helped keep it pointed in the right direction.
 
