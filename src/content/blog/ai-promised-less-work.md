@@ -90,4 +90,4 @@ AI made room for work I would never have considered before. I like being able to
 
 **Follow-up:** I wrote about how I am trying to contain that "sometimes" in [Grok Bot drives my OpenCode, but I still make the decisions](/blog/grok-bot-drives-my-opencode/).
 
-**Looking back:** I wrote about the whole year, bursts included, in [Ten Years in One: My 2026 With AI](/blog/ai-retrospective-2026/).
+**Looking back:** I wrote about the whole year, bursts included, in [Ten Years in One: My 2026 With AI](/blog/ten-years-in-one-my-2026-with-ai/).
