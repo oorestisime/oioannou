@@ -89,3 +89,5 @@ AI made room for work I would never have considered before. I like being able to
 > **A note on how this article was written:** AI helped me pull and analyze my GitHub contribution data, build the chart and draft this article. The experience, decisions and opinions are mine.
 
 **Follow-up:** I wrote about how I am trying to contain that "sometimes" in [Grok Bot drives my OpenCode, but I still make the decisions](/blog/grok-bot-drives-my-opencode/).
+
+**Looking back:** I wrote about the whole year, bursts included, in [Ten Years in One: My 2026 With AI](/blog/ai-retrospective-2026/).

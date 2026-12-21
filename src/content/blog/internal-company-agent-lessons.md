@@ -13,7 +13,7 @@ In [my recent AI engineering setup article](/blog/ai-engineering-setup-15-months
 
 The short version is that back in January 2026, Bold.org had structured backend events in ClickHouse, engineers could investigate them with SQL, and I wanted to see whether an agent could do the same. It worked, so I kept connecting more company systems. Within weeks, people across Bold.org were using it. It eventually became useful across engineering, product, support, operations, marketing, and growth.
 
-That summary makes the path sound much cleaner than it was.
+That summary makes the path sound much cleaner than it was. I wrote about what that January felt like from the inside in [my 2026 retrospective](/blog/ai-retrospective-2026/).
 
 Several decisions helped the agent spread quickly. I also spent time solving problems I did not really have, left some important problems too late, and assumed things were obvious when they definitely were not.
 
