@@ -1,11 +1,11 @@
 ---
 title: "Ten Years in One: My 2026 With AI"
-path: /ai-retrospective-2026/
+path: /ten-years-in-one-my-2026-with-ai/
 date: 2026-12-21
 tags: ["AI", "Agents", "Leadership", "Personal"]
 description: "2026 felt like ten years compressed into one. Instead of predicting 2027, a personal look back at my year with AI: what it let me build, what it cost at home, and why I am going into 2027 hoping for fewer bursts."
 seoDescription: "Instead of predicting 2027, a personal look back at my year with AI: the bursts, the flat spring, what it cost at home, and a baby on the way."
-ogImage: /img/ai-retrospective-2026/hero.jpg
+ogImage: /img/ten-years-in-one-my-2026-with-ai/hero.jpg
 readNext: ["/ai-promised-less-work/", "/internal-company-agent-lessons/", "/software-factory-shipped-what-i-approved/"]
 ---
 
