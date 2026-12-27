@@ -21,7 +21,7 @@ This is not a universal guide to building agents. It is a practical retrospectiv
 
 ## What this looked like in practice
 
-The first workflow was straightforward: I gave the agent **read-only access** to structured backend events in ClickHouse so it could investigate production questions. I then connected more of the systems where people already worked, including Slack, Linear, PostHog, and Grafana.
+The first workflow was straightforward: I gave the agent **read-only access** to structured backend events in ClickHouse so it could investigate production questions. (I've since built [a ClickHouse client made for that](/blog/introducing-slaughterhouse/).) I then connected more of the systems where people already worked, including Slack, Linear, PostHog, and Grafana.
 
 The practical effect is bigger than a faster way to write SQL. Support can investigate many customer reports **autonomously**, without waiting for engineering or another team to provide context. For the workflows we target, investigations that previously took multiple hours and required finding the right access through three or four people can usually be completed in **zero to one hour**. The agent also automates parts of dashboard setup and analysis in PostHog and Grafana without requiring engineering to step in. It also [reviews every pull request](/blog/automated-code-review/) against rules we maintain.
 
