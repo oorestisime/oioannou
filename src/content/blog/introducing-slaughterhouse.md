@@ -45,7 +45,7 @@ One of our queries took 1.9 seconds instead of its usual 5 ms. Look at the SQL a
 
 ## Safe to hand to an agent
 
-Agents write a lot of the SQL these days, so `slaughter` is made for them too:
+[Agents write a lot of the SQL](/blog/internal-company-agent-lessons/) these days, so `slaughter` is made for them too:
 
 - A saved connection can be read-only, with limits on memory, time and rows that ClickHouse itself enforces. The password stays out of the chat.
 - Results are kept short, and say what was left out. I've [written before](/blog/how-a-hi-can-be-expensive/) about what happens to your tokens otherwise.

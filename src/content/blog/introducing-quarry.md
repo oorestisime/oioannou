@@ -5,6 +5,7 @@ date: 2026-09-14
 tags: ["Engineering", "TypeScript", "ClickHouse", "Open Source"]
 description: "A ClickHouse-native query builder heavily inspired by Kysely, with composable queries and inferred results on top of the official client."
 seoTitle: "Quarry: Type-Safe ClickHouse Queries for TypeScript"
+readNext: ["/introducing-slaughterhouse/", "/orpc-contract-migration-factory/", "/i-still-read-the-code/"]
 ---
 
 I've been building [Quarry](https://github.com/oorestisime/quarry), an open-source, ClickHouse-native query builder for TypeScript. We're using it at [Bold.org](https://bold.org/) in application services and data-processing jobs.
@@ -66,3 +67,5 @@ Quarry is at **0.10.0**, and minor releases may still change the API.
 The [documentation](https://ch-quarry.vercel.app/docs/guides/getting-started) includes a runnable example, and the [playground](https://ch-quarry.vercel.app/playground) lets you inspect generated SQL without a database. If you're composing ClickHouse queries in TypeScript, try it on one of the queries you already maintain.
 
 I'm especially interested in examples where the builder falls short or infers the wrong type. [Bring one to the issue tracker](https://github.com/oorestisime/quarry/issues/new?template=query.yml). I'd rather shape the next release around real queries than a generic SQL feature checklist.
+
+Quarry builds the queries. To see what they do to the server, I built [slaughter](/blog/introducing-slaughterhouse/).
