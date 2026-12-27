@@ -5,7 +5,6 @@ date: 2026-12-27
 tags: ["Engineering", "ClickHouse", "Blood", "Agents", "Open Source"]
 ogImage: /img/introducing-slaughterhouse/hero.jpg
 description: "A new language called Blood came out and I asked if it had a ClickHouse client. Now it does, plus a terminal client that tells you what is killing your server. For humans, and for the agents they let near production."
-seoTitle: "Slaughterhouse: A ClickHouse Client in Blood"
 seoDescription: "slaughter is a small, fast ClickHouse client for the terminal: live top, CPU and memory by query, and autopsies of slow ones. Built for humans and agents."
 readNext: ["/introducing-quarry/", "/how-a-hi-can-be-expensive/", "/grok-bot-drives-my-opencode/"]
 ---
