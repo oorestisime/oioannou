@@ -18,7 +18,7 @@ const { post } = Astro.props
 const greekUrl = await getGreekUrl(post)
 const { Content } = await render(post)
 const description = getPostMetaDescription(post)
-const showSignup = post.data.tags.some((tag) => tag === "AI" || tag === "Agents")
+const showWorkWithMe = post.data.tags.some((tag) => tag === "AI" || tag === "Agents")
 
 const allPosts = await getCollection("blog")
 const readNext = (post.data.readNext ?? []).map((path) => {
@@ -68,33 +68,33 @@ const readNext = (post.data.readNext ?? []).map((path) => {
         </ul>
       </section>
     )}
-    {showSignup && (
-      <aside aria-labelledby="signup-title" class="mt-16 rounded-2xl border border-primary/30 bg-card p-6 sm:p-8">
-        <h2 id="signup-title" class="text-2xl font-semibold tracking-tight">Want the next one by email?</h2>
-        <p class="mb-0 mt-2 text-base text-muted-foreground">I'll only write when I publish something.</p>
-        <form name="new-posts" method="POST" action="/subscribed/" data-netlify="true" netlify-honeypot="website" class="mt-6 flex flex-col gap-3 sm:flex-row">
-          <p class="hidden">
-            <label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off" /></label>
-          </p>
-          <label for="signup-email" class="sr-only">Email address</label>
-          <input
-            id="signup-email"
-            type="email"
-            name="email"
-            required
-            autocomplete="email"
-            placeholder="you@example.com"
-            class="min-w-0 flex-1 rounded-lg border border-muted-foreground/70 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground"
-          />
-          <button type="submit" class="cursor-pointer rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-            Notify me
-          </button>
-        </form>
-        <p class="mb-0 mt-3 text-xs text-muted-foreground">Just your email, only for new posts. Unsubscribe any time.</p>
+    <aside aria-labelledby="signup-title" class="mt-16 rounded-2xl border border-primary/30 bg-card p-6 sm:p-8">
+      <h2 id="signup-title" class="text-2xl font-semibold tracking-tight">Want the next one by email?</h2>
+      <p class="mb-0 mt-2 text-base text-muted-foreground">I'll only write when I publish something.</p>
+      <form name="new-posts" method="POST" action="/subscribed/" data-netlify="true" netlify-honeypot="website" class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <p class="hidden">
+          <label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <label for="signup-email" class="sr-only">Email address</label>
+        <input
+          id="signup-email"
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="min-w-0 flex-1 rounded-lg border border-muted-foreground/70 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground"
+        />
+        <button type="submit" class="cursor-pointer rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+          Notify me
+        </button>
+      </form>
+      <p class="mb-0 mt-3 text-xs text-muted-foreground">Just your email, only for new posts. Unsubscribe any time.</p>
+      {showWorkWithMe && (
         <p class="mb-0 mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
           I also help teams set up AI like this. <a href="/work-with-me/" class="font-semibold text-foreground hover:text-primary">See how I work →</a>
         </p>
-      </aside>
-    )}
+      )}
+    </aside>
   </article>
 </BaseLayout>
