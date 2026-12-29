@@ -14,6 +14,7 @@ interface Props {
   schema?: Record<string, unknown>
   lang?: "en" | "el"
   alternates?: { en: string; el: string }
+  noindex?: boolean
 }
 
 const {
@@ -26,6 +27,7 @@ const {
   schema,
   lang = "en",
   alternates,
+  noindex = false,
 } = Astro.props
 
 const canonical = canonicalUrl(canonicalPath)
@@ -40,6 +42,7 @@ const socialImage = canonicalUrl(image)
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     {alternates && Object.entries(alternates).map(([language, path]) => (
       <link rel="alternate" hreflang={language} href={canonicalUrl(path)} />
     ))}

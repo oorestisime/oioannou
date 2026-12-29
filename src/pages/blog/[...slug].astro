@@ -18,7 +18,7 @@ const { post } = Astro.props
 const greekUrl = await getGreekUrl(post)
 const { Content } = await render(post)
 const description = getPostMetaDescription(post)
-const showWorkWithMe = post.data.tags.some((tag) => tag === "AI" || tag === "Agents")
+const showSignup = post.data.tags.some((tag) => tag === "AI" || tag === "Agents")
 
 const allPosts = await getCollection("blog")
 const readNext = (post.data.readNext ?? []).map((path) => {
@@ -68,33 +68,32 @@ const readNext = (post.data.readNext ?? []).map((path) => {
         </ul>
       </section>
     )}
-    {showWorkWithMe && (
-      <aside class="relative mt-16 overflow-hidden rounded-2xl border border-primary/30 bg-card p-6 sm:p-8">
-        <div class="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-primary/15 blur-3xl"></div>
-        <div class="relative flex items-center gap-4">
-          <img src="/img/me.jpg" alt="Illustration of Orestis Ioannou" class="size-14 shrink-0 rounded-xl object-cover" width="1024" height="1024" loading="lazy" />
-          <div>
-            <p class="m-0 text-base font-semibold text-foreground">Orestis Ioannou</p>
-            <p class="m-0 text-sm text-muted-foreground">VP of Technology at Bold.org</p>
-          </div>
-        </div>
-        <p class="relative mb-0 mt-6 text-2xl font-semibold leading-tight tracking-[-0.02em] text-foreground">
-          I help teams use AI like this.
+    {showSignup && (
+      <aside aria-labelledby="signup-title" class="mt-16 rounded-2xl border border-primary/30 bg-card p-6 sm:p-8">
+        <h2 id="signup-title" class="text-2xl font-semibold tracking-tight">Want the next one by email?</h2>
+        <p class="mb-0 mt-2 text-base text-muted-foreground">I'll only write when I publish something.</p>
+        <form name="new-posts" method="POST" action="/subscribed/" data-netlify="true" netlify-honeypot="website" class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <p class="hidden">
+            <label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <label for="signup-email" class="sr-only">Email address</label>
+          <input
+            id="signup-email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="min-w-0 flex-1 rounded-lg border border-input bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground"
+          />
+          <button type="submit" class="cursor-pointer rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+            Notify me
+          </button>
+        </form>
+        <p class="mb-0 mt-3 text-xs text-muted-foreground">Just your email, only for new posts. Unsubscribe any time.</p>
+        <p class="mb-0 mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
+          I also help teams set up AI like this. <a href="/work-with-me/" class="font-semibold text-foreground hover:text-primary">See how I work →</a>
         </p>
-        <p class="relative mb-0 mt-3 text-base leading-7 text-muted-foreground">
-          As a contractor, I set up the foundations for your team to use AI well: before the PR, in review, in security
-          and across the company. Two part-time engagements at a time, in person in Cyprus and remote across Europe.
-        </p>
-        <div class="relative mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a href="https://cal.com/oorestisime/30min" class="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground">
-            Book a free intro call
-            <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M5 12h14"></path>
-              <path d="m13 6 6 6-6 6"></path>
-            </svg>
-          </a>
-          <a href="/work-with-me/" class="text-sm font-semibold text-foreground hover:text-primary">How I work →</a>
-        </div>
       </aside>
     )}
   </article>
