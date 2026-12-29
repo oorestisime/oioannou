@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+---
+
+<BaseLayout
+  title="You're on the list - Orestis Ioannou"
+  description="Thanks for signing up. You'll get an email when I publish something new."
+  canonicalPath="/subscribed/"
+  noindex
+>
+  <section class="mx-auto flex min-h-[65vh] max-w-xl flex-col justify-center py-20 text-center">
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Thanks, you're on the list.</h1>
+    <p class="section-intro">I'll email you when I publish something new.</p>
+    <a href="/blog/" class="mt-6 font-semibold text-foreground hover:text-primary">Back to the blog →</a>
+  </section>
+</BaseLayout>
